@@ -28,4 +28,12 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
+    public Long getProductId() {
+        return productId;
+    }
+
+    public Long getQuantity() {
+        return quantity;
+    }
+
 }
