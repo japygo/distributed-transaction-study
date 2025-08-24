@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.product.application.ProductService;
+import com.example.product.application.ProductFacadeService;
 import com.example.product.application.RedisLockService;
 import com.example.product.application.dto.ProductReserveResult;
 import com.example.product.controller.dto.ProductReserveRequest;
@@ -13,11 +13,11 @@ import com.example.product.controller.dto.ProductReserveResponse;
 @RestController
 public class ProductController {
 
-    private final ProductService productService;
+    private final ProductFacadeService productFacadeService;
     private final RedisLockService redisLockService;
 
-    public ProductController(ProductService productService, RedisLockService redisLockService) {
-        this.productService = productService;
+    public ProductController(ProductFacadeService productFacadeService, RedisLockService redisLockService) {
+        this.productFacadeService = productFacadeService;
         this.redisLockService = redisLockService;
     }
 
@@ -31,7 +31,7 @@ public class ProductController {
         }
 
         try {
-            ProductReserveResult result = productService.tryReserve(request.toCommand());
+            ProductReserveResult result = productFacadeService.tryReserve(request.toCommand());
 
             return new ProductReserveResponse(result.totalPrice());
         } finally {
