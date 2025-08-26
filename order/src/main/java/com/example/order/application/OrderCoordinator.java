@@ -63,6 +63,8 @@ public class OrderCoordinator {
             }
 
             orderService.fail(command.orderId());
+
+            throw e;
         }
     }
 
