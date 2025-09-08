@@ -104,4 +104,9 @@ public class OrderService {
         orderRepository.save(order);
     }
 
+    public Order.OrderStatus getStatus(Long orderId) {
+        Order order = orderRepository.findById(orderId).orElseThrow();
+
+        return order.getStatus();
+    }
 }

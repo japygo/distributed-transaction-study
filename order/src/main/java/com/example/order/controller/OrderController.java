@@ -1,5 +1,7 @@
 package com.example.order.controller;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,6 +13,7 @@ import com.example.order.application.dto.CreateOrderResult;
 import com.example.order.controller.dto.CreateOrderRequest;
 import com.example.order.controller.dto.CreateOrderResponse;
 import com.example.order.controller.dto.PlaceOrderRequest;
+import com.example.order.domain.Order;
 
 @RestController
 public class OrderController {
@@ -51,4 +54,8 @@ public class OrderController {
         }
     }
 
+    @GetMapping("/order/{id}/status")
+    public Order.OrderStatus getStatus(@PathVariable Long id) {
+        return orderService.getStatus(id);
+    }
 }
