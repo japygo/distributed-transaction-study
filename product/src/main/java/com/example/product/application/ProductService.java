@@ -110,10 +110,6 @@ public class ProductService {
             );
         }
 
-        if (true) {
-            throw new RuntimeException("강제로 예외 발생");
-        }
-
         return new ProductBuyCancelResult(totalPrice);
     }
 
